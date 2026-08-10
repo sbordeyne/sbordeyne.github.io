@@ -29,3 +29,7 @@ _.python.venv = { path = ".venv", create = true }
 [tasks."docs:deploy"]
   description = "Deploy documentation to GitHub Pages"
   run = "properdocs gh-deploy --force --config-file properdocs.yaml"
+
+[tasks.new]
+  description = "New blog post"
+  run = "uv run scripts/new.py"
