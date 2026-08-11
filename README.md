@@ -2,7 +2,7 @@
 
 To write:
 
-- [ ] Deploying an IDP with Backstage
+- [x] Deploying an IDP with Backstage
 - [ ] Writing plugins for Backstage: when do you need a backend plugin?
 - [ ] 2-tier log storage solution with VictoriaLogs and VLBackup
 - [ ] Writing backend code with Go: my best practices and associated tooling
