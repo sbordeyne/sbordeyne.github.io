@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../..">
+        <link rel="prev" href="../kubernetes/">
       
       
         <link rel="next" href="../tech/">
@@ -430,6 +430,36 @@
                 
   
   
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -766,15 +796,15 @@ in these endpoints:</p>
 but are mostly there as internal API machinery for two sidecars to communicate
 with one another.</p>
 <p>With VLBackup, snapshotting is as easy as</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-sL<span class="w"> </span>-XPOST<span class="w"> </span>http://victorialogs:8080/v1/vlbackup/snapshot<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>-d<span class="s1">&#39;{&quot;destination_url&quot;: &quot;s3://my-bucket/victorialogs&quot;, &quot;range&quot;: {&quot;from&quot;: &quot;now-1d/d&quot;, &quot;to&quot;: &quot;now/d&quot;}}&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>-sL<span class="w"> </span>-XPOST<span class="w"> </span>http://victorialogs:8080/v1/vlbackup/snapshot<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>-d<span class="s1">&#39;{&quot;destination_url&quot;: &quot;s3://my-bucket/victorialogs&quot;, &quot;range&quot;: {&quot;from&quot;: &quot;now-1d/d&quot;, &quot;to&quot;: &quot;now/d&quot;}}&#39;</span>
 </code></pre></div>
 <h3 id="it-still-is-not-user-friendly-enough"><a class="toclink" href="../../2026/08/06/writing-a-sidecar-for-victorialogs/#it-still-is-not-user-friendly-enough">It still is not user-friendly enough</a></h3>
 <p>Because I find <code>curl</code> to be great, but brittle, I decided to add another component
 to <code>vlbackup</code>: <code>vlbackupctl</code></p>
 <p>It's just a CLI that performs the same API calls, but in a more user-friendly manner.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vlbackupctl<span class="w"> </span>snapshot<span class="w"> </span>--dest-url<span class="w"> </span>s3://my-bucket/victorialogs<span class="w"> </span>--from<span class="w"> </span>now-1d/d<span class="w"> </span>--to<span class="w"> </span>now/d
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>vlbackupctl<span class="w"> </span>snapshot<span class="w"> </span>--dest-url<span class="w"> </span>s3://my-bucket/victorialogs<span class="w"> </span>--from<span class="w"> </span>now-1d/d<span class="w"> </span>--to<span class="w"> </span>now/d
 </code></pre></div>
 <h3 id="conclusion"><a class="toclink" href="../../2026/08/06/writing-a-sidecar-for-victorialogs/#conclusion">Conclusion</a></h3>
 <p>I worked on this project to do some programming in go and to solve a real problem
